@@ -54,6 +54,8 @@ const config = {
       },
     ],
     'expo-video',
+    'expo-font',
+    'expo-web-browser',
   ],
   experiments: {
     typedRoutes: true,

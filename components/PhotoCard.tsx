@@ -1,8 +1,14 @@
-import { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react';
+import {
+  forwardRef,
+  useCallback,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react';
 
 import { Image } from 'expo-image';
 import * as MediaLibrary from 'expo-media-library';
-import { useVideoPlayer, VideoView } from 'expo-video';
+import { VideoView, useVideoPlayer } from 'expo-video';
 import { StyleSheet, Text, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
@@ -23,42 +29,44 @@ interface VideoPlayerRef {
   toggle: () => void;
 }
 
-const VideoPlayer = forwardRef<VideoPlayerRef, { uri: string }>(({ uri }, ref) => {
-  const player = useVideoPlayer({ uri }, p => {
-    p.loop = true;
-  });
-  const [playing, setPlaying] = useState(false);
+const VideoPlayer = forwardRef<VideoPlayerRef, { uri: string }>(
+  ({ uri }, ref) => {
+    const player = useVideoPlayer({ uri }, p => {
+      p.loop = true;
+    });
+    const [playing, setPlaying] = useState(false);
 
-  const toggle = useCallback(() => {
-    if (player.playing) {
-      player.pause();
-      setPlaying(false);
-    } else {
-      player.play();
-      setPlaying(true);
-    }
-  }, [player]);
+    const toggle = useCallback(() => {
+      if (player.playing) {
+        player.pause();
+        setPlaying(false);
+      } else {
+        player.play();
+        setPlaying(true);
+      }
+    }, [player]);
 
-  useImperativeHandle(ref, () => ({ toggle }), [toggle]);
+    useImperativeHandle(ref, () => ({ toggle }), [toggle]);
 
-  return (
-    <>
-      <VideoView
-        player={player}
-        style={StyleSheet.absoluteFill}
-        contentFit="cover"
-        nativeControls={false}
-      />
-      {!playing && (
-        <View style={styles.playButtonOverlay} pointerEvents="none">
-          <View style={styles.playButton}>
-            <Text style={styles.playButtonText}>▶</Text>
+    return (
+      <>
+        <VideoView
+          player={player}
+          style={StyleSheet.absoluteFill}
+          contentFit="cover"
+          nativeControls={false}
+        />
+        {!playing && (
+          <View style={styles.playButtonOverlay} pointerEvents="none">
+            <View style={styles.playButton}>
+              <Text style={styles.playButtonText}>▶</Text>
+            </View>
           </View>
-        </View>
-      )}
-    </>
-  );
-});
+        )}
+      </>
+    );
+  }
+);
 
 interface Props {
   photo: Asset;

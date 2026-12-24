@@ -24,8 +24,6 @@ interface AlbumWithThumb {
   thumbUri?: string;
 }
 
-const ALL_PHOTOS_ID = '__all__';
-
 export function AlbumPicker({ onSelect, topInset, bottomInset }: Props) {
   const [items, setItems] = useState<AlbumWithThumb[]>([]);
   const [loading, setLoading] = useState(true);

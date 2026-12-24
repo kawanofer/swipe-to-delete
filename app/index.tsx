@@ -2,7 +2,14 @@ import { useRef, useState } from 'react';
 
 import Constants from 'expo-constants';
 import * as MediaLibrary from 'expo-media-library';
-import { ActivityIndicator, Linking, Platform, Text, TouchableOpacity, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Linking,
+  Platform,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AlbumPicker } from '../components/AlbumPicker';

@@ -45,6 +45,7 @@ The filter resets to **All** whenever a new folder is selected.
 | Gestures | [react-native-gesture-handler](https://docs.swmansion.com/react-native-gesture-handler/) |
 | Animations | [react-native-reanimated](https://docs.swmansion.com/react-native-reanimated/) v4 |
 | Media Access | [expo-media-library](https://docs.expo.dev/versions/latest/sdk/media-library/) |
+| File Access | [expo-file-system](https://docs.expo.dev/versions/latest/sdk/filesystem/) |
 | Images | [expo-image](https://docs.expo.dev/versions/latest/sdk/image/) |
 
 ## Project Structure
@@ -79,39 +80,55 @@ constants/
 
 ## Getting Started
 
+This is a managed [Expo](https://expo.dev) project — there is no `android/` or `ios/` folder checked in. Native code is generated on demand (locally via `expo prebuild`/`expo run:android`, or in the cloud via EAS Build).
+
 ### Prerequisites
 
 - [Node.js](https://nodejs.org) 18+
-- [Android Studio](https://developer.android.com/studio) with an emulator or a physical device
-- Java 17+ (the project uses SDKMAN; see `android/gradle.properties`)
+- A free [Expo account](https://expo.dev/signup) (only needed for EAS Build)
 
 ### Install dependencies
 
 ```bash
 npm install
+cp .env.example .env   # fill in EAS_PROJECT_ID and EAS_OWNER if you'll use EAS Build
 ```
 
-### Run on Android
-
-```bash
-npx expo run:android
-```
-
-This builds a native debug APK and installs it on your connected device or emulator.
-
-### Start the Metro bundler only (after APK is already installed)
+### Run on your phone — option A: Expo Go (fastest, no install)
 
 ```bash
 npx expo start
 ```
 
-### Build release APK
+Install **Expo Go** from the Play Store / App Store, make sure your phone is on the same Wi-Fi as your computer, and scan the QR code (or enter the `exp://<your-lan-ip>:8081` URL manually).
+
+> Expo Go can no longer grant full media-library access on Android due to OS permission changes. Folder browsing and photo swiping work, but for the complete experience (including silent deletion via `MANAGE_MEDIA`) build a development client instead.
+
+### Run on your phone — option B: EAS Build (cloud, no local Android/Java setup)
 
 ```bash
-cd android && ./gradlew assembleRelease
+npx eas build --platform android --profile development
 ```
 
-The APK will be at `android/app/build/outputs/apk/release/app-release.apk`.
+Download and install the resulting APK on your device once the cloud build finishes, then run `npx expo start --dev-client` to connect to it.
+
+### Run on your phone — option C: local native build
+
+Requires a local JDK 17+ and the Android SDK (e.g. via Android Studio).
+
+```bash
+npx expo run:android
+```
+
+This runs `expo prebuild` under the hood, builds a native debug APK, and installs it on your connected device or emulator.
+
+### Build a release APK/AAB
+
+Use EAS Build's production profile:
+
+```bash
+npx eas build --platform android --profile production
+```
 
 ## First Launch
 

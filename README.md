@@ -8,10 +8,12 @@ A minimalist Android app to clean up your media gallery. Pick a folder, then swi
 - Swipe left → permanently delete the photo or video from the device
 - Swipe right → keep it and move on
 - Tap the ✕ / ✓ buttons as an alternative to swiping
+- **Photo and video support** — videos autoplay on loop in the card and can be paused/resumed with a tap
 - Real-time counter showing deleted and kept photos
 - **Size filter** — show only media above 1 MB, 5 MB, or 10 MB (resets when changing folder)
 - Paginated loading — handles galleries of any size without loading everything at once
 - Silent background deletion on Android 11+ via the `MANAGE_MEDIA` permission
+- Guides you to create a development build if launched from Expo Go on Android, since Expo Go can no longer grant full media-library access
 
 ## Folder Picker
 

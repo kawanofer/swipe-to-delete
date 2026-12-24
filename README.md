@@ -181,28 +181,6 @@ Open a [GitHub Issue](../../issues) with:
 - What you expected vs. what happened
 - Relevant logs from `adb logcat` if applicable
 
-## Prompt
-
-Want to build your own version of this app (same idea, your own name/branding/stack choices)? Here is a self-contained description of what this project does and how it's built, written so you can hand it to an AI coding assistant or use it as your own spec.
-
-> Build a mobile app called "Swipe to Delete": a minimalist photo/video gallery cleaner. The core loop is a Tinder-style swipe deck over the device's media library — swipe left to permanently delete the current photo/video, swipe right to keep it and move to the next one. Tapping ✕ / ✓ buttons does the same as swiping, for users who don't want to swipe.
->
-> **Flow:**
-> 1. On first launch, request media-library read permission (and, on Android 11+, offer the OS's "manage media" / batch-delete permission so deletions don't show a confirmation dialog on every single swipe).
-> 2. Show a folder picker: list every album on the device (including smart albums like "Camera", "Screenshots", "Downloads"), each with a thumbnail of its first item and its item count, plus an "All Photos" option to review the entire library.
-> 3. After a folder is chosen, show a filter bar to skip small files (e.g. "All / >1MB / >5MB / >10MB"), resetting to "All" whenever the folder changes.
-> 4. Show the swipe deck: one card at a time, full-screen image or autoplaying/tappable-to-pause video, with colored "DELETE" / "KEEP" overlays that fade in proportionally as the user drags the card left/right. A counter tracks how many were deleted vs. kept in the session. When the folder is exhausted, show a completion screen with a "Choose another folder" button back to step 2.
-> 5. Load media in pages (e.g. 30 at a time) instead of all at once, prefetching the next page a few items before the current page runs out, so it stays fast on galleries with thousands of items.
->
-> **Suggested architecture (what this project actually uses):**
-> - Framework: Expo (managed workflow) + Expo Router for navigation, written in TypeScript.
-> - Gestures & animation: a pan gesture library (e.g. react-native-gesture-handler) driving a UI-thread animation library (e.g. react-native-reanimated) — track horizontal drag as a shared value, derive card rotation and overlay opacity from it via interpolation, animate off-screen past a threshold (e.g. 35% of screen width) or spring back to center otherwise. Keep gesture callbacks on the UI thread and hop back to the JS thread only for the actual async work (deleting the asset, updating state).
-> - Media access: a device media-library API that can list albums, page through assets sorted by creation time, and delete assets by id (ideally with a "no per-item confirmation" permission path on newer Android versions). A filesystem API to read file sizes for the size filter.
-> - State: one reducer-backed hook owning load/paginate/delete/keep logic, decoupled from the screen component; dumb, render-only components for the album list and the swipe card; a separate hook for the one-time "enable silent delete" permission flow.
-> - Keep the dependency list small and push all business logic into hooks (`hooks/`), keep components (`components/`) focused on rendering only, and keep shared constants (dimensions, thresholds) in one place (`constants/`).
->
-> Reference implementation for exact code structure, permission strings, and gesture math: this repository's `app/`, `components/`, `hooks/`, and `constants/` folders, and the "How It Works" section above.
-
 ## License
 
 MIT

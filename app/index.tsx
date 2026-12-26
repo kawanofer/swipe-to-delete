@@ -61,10 +61,11 @@ function HomeScreen() {
   const [permission, requestPermission] = MediaLibrary.usePermissions({
     granularPermissions: ['photo', 'video'],
   });
-  const { hasManageMedia, requestManageMedia } = useManageMediaPermission();
+  const { manageMediaResolved, requestManageMedia, skipManageMedia } =
+    useManageMediaPermission();
   const { status, currentPhoto, index, stats, handleDelete, handleKeep } =
     useMediaLibrary(
-      !!permission?.granted && !!hasManageMedia && albumSelected,
+      !!permission?.granted && manageMediaResolved && albumSelected,
       minSizeBytes,
       albumId
     );
@@ -83,12 +84,14 @@ function HomeScreen() {
     );
   }
 
-  if (!hasManageMedia) {
+  if (!manageMediaResolved) {
     return (
       <PermissionScreen
         message="Allow this app to manage media so photos are deleted instantly without confirmation prompts."
         buttonLabel="Enable Auto-Delete"
         onPress={requestManageMedia}
+        secondaryLabel="Not now, ask me for each photo"
+        onSecondaryPress={skipManageMedia}
         topInset={insets.top}
       />
     );

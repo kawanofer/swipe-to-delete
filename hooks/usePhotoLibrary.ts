@@ -139,14 +139,18 @@ export function useMediaLibrary(
   );
 
   const handleDelete = useCallback(
-    async (photo: Asset, nextIndex: number) => {
+    async (photo: Asset, nextIndex: number): Promise<boolean> => {
       try {
-        await MediaLibrary.deleteAssetsAsync([photo.id]);
+        // Rejects when the user declines the system confirmation dialog
+        const deleted = await MediaLibrary.deleteAssetsAsync([photo.id]);
+        if (!deleted) return false;
       } catch (error) {
-        console.error('Failed to delete asset:', error);
+        console.warn('Asset was not deleted:', error);
+        return false;
       }
       dispatch({ type: 'DELETE' });
       advance(nextIndex);
+      return true;
     },
     [advance]
   );

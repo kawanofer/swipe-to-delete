@@ -71,7 +71,8 @@ const VideoPlayer = forwardRef<VideoPlayerRef, { uri: string }>(
 interface Props {
   photo: Asset;
   index: number;
-  onSwipeLeft: (photo: Asset, nextIndex: number) => void;
+  /** Resolves to false when the asset was not deleted. */
+  onSwipeLeft: (photo: Asset, nextIndex: number) => Promise<boolean>;
   onSwipeRight: (nextIndex: number) => void;
 }
 
@@ -87,6 +88,18 @@ export const MediaCard = forwardRef<MediaCardRef, Props>(
     const videoRef = useRef<VideoPlayerRef>(null);
     const isVideo = photo.mediaType === 'video';
 
+    const deleteOrRestore = useCallback(
+      async (nextIndex: number) => {
+        const deleted = await onSwipeLeft(photo, nextIndex);
+        if (deleted) return;
+        // Still on the device: bring the card back so the user can decide again
+        translateX.value = withSpring(0);
+        translateY.value = withSpring(0);
+        isAnimating.value = false;
+      },
+      [photo, onSwipeLeft, isAnimating, translateX, translateY]
+    );
+
     const animateOff = useCallback(
       (direction: 'left' | 'right') => {
         if (isAnimating.value) return;
@@ -95,13 +108,13 @@ export const MediaCard = forwardRef<MediaCardRef, Props>(
         const nextIndex = index + 1;
         translateX.value = withTiming(targetX, { duration: 250 }, () => {
           if (direction === 'left') {
-            scheduleOnRN(onSwipeLeft, photo, nextIndex);
+            scheduleOnRN(deleteOrRestore, nextIndex);
           } else {
             scheduleOnRN(onSwipeRight, nextIndex);
           }
         });
       },
-      [index, photo, onSwipeLeft, onSwipeRight, isAnimating, translateX]
+      [index, deleteOrRestore, onSwipeRight, isAnimating, translateX]
     );
 
     useImperativeHandle(ref, () => ({ swipe: animateOff }), [animateOff]);

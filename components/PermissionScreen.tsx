@@ -4,6 +4,8 @@ interface Props {
   message: string;
   buttonLabel: string;
   onPress: () => void;
+  secondaryLabel?: string;
+  onSecondaryPress?: () => void;
   topInset?: number;
 }
 
@@ -11,6 +13,8 @@ export function PermissionScreen({
   message,
   buttonLabel,
   onPress,
+  secondaryLabel,
+  onSecondaryPress,
   topInset = 0,
 }: Props) {
   return (
@@ -19,6 +23,14 @@ export function PermissionScreen({
       <TouchableOpacity style={styles.button} onPress={onPress}>
         <Text style={styles.buttonText}>{buttonLabel}</Text>
       </TouchableOpacity>
+      {secondaryLabel && (
+        <TouchableOpacity
+          style={styles.secondaryButton}
+          onPress={onSecondaryPress}
+        >
+          <Text style={styles.secondaryButtonText}>{secondaryLabel}</Text>
+        </TouchableOpacity>
+      )}
     </View>
   );
 }
@@ -47,5 +59,14 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 16,
     fontWeight: '600',
+  },
+  secondaryButton: {
+    marginTop: 12,
+    paddingHorizontal: 28,
+    paddingVertical: 14,
+  },
+  secondaryButtonText: {
+    color: '#aaa',
+    fontSize: 15,
   },
 });

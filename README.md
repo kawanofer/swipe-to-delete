@@ -12,7 +12,7 @@ A minimalist Android app to clean up your media gallery. Pick a folder, then swi
 - Real-time counter showing deleted and kept photos
 - **Size filter** — show only media above 1 MB, 5 MB, or 10 MB (resets when changing folder)
 - Paginated loading — handles galleries of any size without loading everything at once
-- Silent background deletion on Android 11+ via the `MANAGE_MEDIA` permission
+- Silent background deletion on Android 12+ via the `MANAGE_MEDIA` permission (Android 11 shows a system confirmation for each deletion)
 - Guides you to create a development build if launched from Expo Go on Android, since Expo Go can no longer grant full media-library access
 
 ## Folder Picker
@@ -66,6 +66,9 @@ hooks/
   usePhotoLibrary.ts        # Loads and paginates photos; handles delete/keep logic
   useManageMediaPermission.ts  # Manages the Android MANAGE_MEDIA permission flow
 
+modules/
+  media-management/         # Local native module: checks MANAGE_MEDIA and opens its settings page
+
 constants/
   layout.ts                 # Screen dimensions, card size, swipe threshold
 ```
@@ -77,7 +80,7 @@ constants/
 | `READ_MEDIA_IMAGES` | Access photos on Android 13+ |
 | `READ_MEDIA_VIDEO` | Access videos on Android 13+ |
 | `READ_EXTERNAL_STORAGE` | Access media on Android 12 and below |
-| `MANAGE_MEDIA` | Delete media silently without per-item system dialogs (Android 11+) |
+| `MANAGE_MEDIA` | Delete media silently without per-item system dialogs (Android 12+) |
 | `WRITE_EXTERNAL_STORAGE` | Required by some Expo modules on older Android |
 
 ## Getting Started
@@ -135,7 +138,7 @@ npx eas build --platform android --profile production
 ## First Launch
 
 1. **Grant media access** — the app requests `READ_MEDIA_IMAGES` and `READ_MEDIA_VIDEO` to view your gallery.
-2. **Enable Auto-Delete** — the app opens the system *Media management* settings page. Toggle the switch for Swipe to Delete, then go back to the app. This is a one-time setup that allows silent deletion without a confirmation dialog on every swipe.
+2. **Enable Auto-Delete** (Android 12+) — the app opens the system *Media management* settings page. Toggle the switch for Swipe to Delete, then go back to the app. This is a one-time setup that allows silent deletion without a confirmation dialog on every swipe. If you choose *Not now*, Android asks you to confirm each deletion.
 3. **Choose a folder** — pick any album or select *All Photos* to start reviewing.
 
 ## How It Works
